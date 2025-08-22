@@ -47,6 +47,7 @@ const notes = ref<string>('');
 const errorMessages = ref<Record<string, string[]>>({});
 
 const externalServerValidation = () => true;
+const isInformational = computed<boolean>(() => get(eventType) === 'informational');
 
 const rules = {
   timestamp: { externalServerValidation },
@@ -256,16 +257,17 @@ const locationLabelSuggestions = computed(() =>
 
     <RuiDivider class="mb-6 mt-2" />
 
-    <HistoryEventAssetPriceForm
-      ref="assetPriceForm"
-      v-model:asset="asset"
-      v-model:amount="amount"
-      v-model:usd-value="usdValue"
-      :v$="v$"
-      :datetime="datetime"
-    />
-
-    <RuiDivider class="my-10" />
+    <template v-if="!isInformational">
+      <HistoryEventAssetPriceForm
+        ref="assetPriceForm"
+        v-model:asset="asset"
+        v-model:amount="amount"
+        v-model:usd-value="usdValue"
+        :v$="v$"
+        :datetime="datetime"
+      />
+      <RuiDivider class="my-10" />
+    </template>
 
     <HistoryEventTypeForm
       v-model:event-type="eventType"
